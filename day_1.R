@@ -3,7 +3,7 @@
 # https://adventofcode.com/2025/day/1
 
 # Load Data
-combinations <- c("50",readLines("puzzle_data/advent_of_code_1.txt"))
+combinations <- c("50", readLines("puzzle_data/advent_of_code_1.txt"))
 
 combination_df <- data.frame(
   combination_char = combinations
@@ -42,7 +42,7 @@ combination_df_part_2 <- combination_df |>
     combination_num = as.numeric(gsub("R|L", "", combination_char))
   ) |>
   dplyr::mutate(
-    combination_num_list = purrr::map(combination_num, ~rep(1, .x))
+    combination_num_list = purrr::map(combination_num, ~ rep(1, .x))
   ) |>
   tidyr::unnest_longer(combination_num_list) |>
   dplyr::mutate(
