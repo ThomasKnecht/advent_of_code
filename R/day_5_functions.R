@@ -1,5 +1,4 @@
-create_min_max <- function(id_range){
-
+create_min_max <- function(id_range) {
   id_range_limits <- as.numeric(strsplit(id_range, "-", fixed = TRUE)[[1]])
 
   id_range_limits <- data.frame(
@@ -9,12 +8,10 @@ create_min_max <- function(id_range){
   )
 
   return(id_range_limits)
-
 }
 
 
-check_between <- function(number, idgredient_ranges){
-
+check_between <- function(number, idgredient_ranges) {
   idgredient_ranges <- idgredient_ranges |>
     dplyr::mutate(
       to_check = number
@@ -23,9 +20,9 @@ check_between <- function(number, idgredient_ranges){
       check = dplyr::between(to_check, min, max)
     )
 
-  if(any(idgredient_ranges$check)){
+  if (any(idgredient_ranges$check)) {
     return(1)
-  }else{
+  } else {
     return(0)
   }
 }

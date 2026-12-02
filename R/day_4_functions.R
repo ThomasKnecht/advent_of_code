@@ -1,5 +1,4 @@
-create_raster <- function(data){
-
+create_raster <- function(data) {
   matrix_dimensions <- dim(data)
 
   raster_input = list()
@@ -14,8 +13,10 @@ create_raster <- function(data){
 }
 
 
-
-find_positions_with_less_than_four_adjacent_rolls <- function(shelf_vector, n_col){
+find_positions_with_less_than_four_adjacent_rolls <- function(
+  shelf_vector,
+  n_col
+) {
   all_in_a_row <- data.frame(
     cell = 1:length(shelf_vector),
     value = shelf_vector
@@ -31,12 +32,11 @@ find_positions_with_less_than_four_adjacent_rolls <- function(shelf_vector, n_co
   cells_to_look_at <- which(shelf_vector == 1)
 
   adjacent_positions <- as.data.frame(
-    raster::adjacent(shelf_raster, cells=cells_to_look_at, directions=8)
+    raster::adjacent(shelf_raster, cells = cells_to_look_at, directions = 8)
   )
 
   adjacent_positions_with_value <- adjacent_positions |>
     dplyr::left_join(all_in_a_row, by = c("to" = "cell"))
-
 
   number_of_adjacent_rolls <- adjacent_positions_with_value |>
     dplyr::group_by(from) |>

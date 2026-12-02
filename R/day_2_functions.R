@@ -1,5 +1,4 @@
-split_and_expand <- function(id_range){
-
+split_and_expand <- function(id_range) {
   range <- strsplit(id_range, "-", fixed = TRUE)[[1]]
 
   all_ids <- data.frame(
@@ -12,5 +11,3 @@ split_and_expand <- function(id_range){
 
   return(all_ids)
 }
-
-
