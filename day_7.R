@@ -25,8 +25,7 @@ vec1 <- flowchart_splittet[[1]]
 
 zero_vec <- rep(0, 141)
 
-for(i in 1:length(flowchart_splittet)){
-
+for (i in 1:length(flowchart_splittet)) {
   vec2 <- flowchart_splittet[[i]]
 
   start <- which(vec1 == 1)
@@ -39,7 +38,7 @@ for(i in 1:length(flowchart_splittet)){
 
   number_splits_vec <- c(number_splits_vec, number_splits)
 
-  possible_paths <- c(used_splits-1, used_splits+1)
+  possible_paths <- c(used_splits - 1, used_splits + 1)
 
   new_start <- c(unique(possible_paths), setdiff(start, split))
 
@@ -51,13 +50,11 @@ solution_part_7_1 <- sum(vec1)
 
 # Part 2
 
-
 vec1 <- flowchart_splittet[[1]]
 
 zero_vec <- rep(0, 141)
 
-for(i in 1:length(flowchart_splittet)){
-
+for (i in 1:length(flowchart_splittet)) {
   vec2 <- flowchart_splittet[[i]]
 
   start <- which(vec1 > 0)
@@ -74,33 +71,31 @@ for(i in 1:length(flowchart_splittet)){
   )
 
   before_to_split <- purrr::map(
-    used_splits, ~list(
+    used_splits,
+    ~ list(
       index = .x,
       value = vec1[.x]
     )
   )
 
-  split_path <- function(before_entry){
+  split_path <- function(before_entry) {
     data.frame(
-      index = c(before_entry$index-1, before_entry$index+1),
-      value =  rep(before_entry$value, 2)
+      index = c(before_entry$index - 1, before_entry$index + 1),
+      value = rep(before_entry$value, 2)
     )
   }
 
   after <- purrr::map_df(before_to_split, split_path) |>
-    dplyr::summarize(value = sum(value),
-                     .by = index)
+    dplyr::summarize(value = sum(value), .by = index)
 
   new_start <- dplyr::bind_rows(after, before_not_to_split) |>
     dplyr::summarize(value = sum(value), .by = index)
 
   vec1 <- zero_vec
 
-  for(i in 1:nrow(new_start)){
+  for (i in 1:nrow(new_start)) {
     vec1[new_start$index[i]] <- new_start$value[i]
   }
-
 }
 
 solution_part_7_2 <- sum(vec1)
-

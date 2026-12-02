@@ -20,9 +20,9 @@ all_fresh_id_ranges <- purrr::map_df(fresh_ingredient_ranges, create_min_max) |>
 
 # Part 1
 
-
 fresh_ingredients_from_fridge <- purrr::map_int(
-  ingredients, ~check_between(.x, all_fresh_id_ranges)
+  ingredients,
+  ~ check_between(.x, all_fresh_id_ranges)
 )
 
 solution_part_5_1 <- sum(fresh_ingredients_from_fridge)
@@ -34,7 +34,9 @@ combined_fresh_id_ranges <- all_fresh_id_ranges |>
   dplyr::mutate(
     indx = c(
       0,
-      cumsum(as.numeric(dplyr::lead(min)) > cummax(as.numeric(max)))[-dplyr::n()]
+      cumsum(as.numeric(dplyr::lead(min)) > cummax(as.numeric(max)))[
+        -dplyr::n()
+      ]
     )
   ) |>
   dplyr::group_by(indx) |>

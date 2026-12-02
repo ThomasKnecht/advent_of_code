@@ -19,7 +19,7 @@ index_vector <- 1:length(math_problems_cleaned[[1]])
 
 math_problem_results <- purrr::map_dbl(
   index_vector,
-  ~solve_single_problem_part_1(math_problems_cleaned, .x)
+  ~ solve_single_problem_part_1(math_problems_cleaned, .x)
 )
 
 solution_part_6_1 <- sum(math_problem_results)
@@ -28,16 +28,15 @@ solution_part_6_1 <- sum(math_problem_results)
 
 max_n_char_per_column <- purrr::map_dbl(
   index_vector,
-  ~get_max_char_per_column(math_problems_cleaned, .x)
+  ~ get_max_char_per_column(math_problems_cleaned, .x)
 )
 
 start <- 1
 
 math_problem_list <- list()
 
-for(i in max_n_char_per_column){
-
-  end <- start + i -1
+for (i in max_n_char_per_column) {
+  end <- start + i - 1
 
   problem_numbers <- substr(math_problems, start, end)
 
@@ -50,8 +49,7 @@ for(i in max_n_char_per_column){
 math_problem_results <- purrr::map2_dbl(
   math_problem_list,
   max_n_char_per_column,
-  ~solve_single_problem_part_2(..1, ..2)
+  ~ solve_single_problem_part_2(..1, ..2)
 )
 
 solution_part_6_2 <- sum(math_problem_results)
-

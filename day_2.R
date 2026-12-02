@@ -10,7 +10,7 @@ id_ranges <- strsplit(id_ranges_chr, ",")[[1]]
 all_ids <- purrr::map_df(id_ranges, split_and_expand)
 
 # Part 1
-doubled_pattern_ids <-  all_ids |>
+doubled_pattern_ids <- all_ids |>
   dplyr::mutate(
     ids_chr = as.character(id)
   ) |>
@@ -28,7 +28,7 @@ doubled_pattern_ids <-  all_ids |>
   ) |>
   dplyr::mutate(
     first_part = substr(ids_chr, 1, n_chr_half),
-    second_part = substr(ids_chr, n_chr_half+1, n_chr)
+    second_part = substr(ids_chr, n_chr_half + 1, n_chr)
   ) |>
   dplyr::mutate(
     equal_flag = ifelse(
@@ -71,5 +71,3 @@ multiple_pattern_ids <- all_ids |>
   )
 
 solution_part_2_2 <- sum(multiple_pattern_ids$id)
-
-

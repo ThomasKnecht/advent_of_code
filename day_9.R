@@ -16,8 +16,8 @@ ind = t(combn(nrow(red_tile_matrix), 2))
 ind_df <- as.data.frame(ind)
 
 # Part 1
-area = apply(ind, 1, function(z){
-  prod_matrix <- abs(red_tile_matrix[z[1],] - red_tile_matrix[z[2],]) + 1
+area = apply(ind, 1, function(z) {
+  prod_matrix <- abs(red_tile_matrix[z[1], ] - red_tile_matrix[z[2], ]) + 1
 
   abs(prod(prod_matrix))
 })
@@ -46,39 +46,42 @@ ind_list <- split(ind_df, 1:nrow(ind_df))
 
 mirai::daemons(14)
 
-fn <- carrier::crate(function(x) {
+fn <- carrier::crate(
+  function(x) {
+    matrix_to_expand <- red_tile_matrix[c(x$V1, x$V2), ]
 
-  matrix_to_expand <- red_tile_matrix[c(x$V1,x$V2),]
+    if (
+      length(unique(matrix_to_expand[, 1])) == 1 |
+        length(unique(matrix_to_expand[, 2])) == 1
+    ) {
+      NULL
+    } else {
+      rectangle_df <- expand.grid(matrix_to_expand[, 1], matrix_to_expand[, 2])
 
-  if(length(unique(matrix_to_expand[,1])) == 1 | length(unique(matrix_to_expand[,2])) == 1){
-    NULL
-  }else{
-    rectangle_df <- expand.grid(matrix_to_expand[,1], matrix_to_expand[,2])
+      rectangle_df <- rectangle_df[c(1, 2, 4, 3), ]
+      rectangle_sf <- rectangle_df |>
+        sf::st_as_sf(coords = c("Var1", "Var2")) |>
+        dplyr::summarise(geometry = sf::st_combine(geometry)) |>
+        sf::st_cast("POLYGON")
 
-    rectangle_df <- rectangle_df[c(1,2,4,3),]
-    rectangle_sf <- rectangle_df |>
-      sf::st_as_sf(coords = c("Var1", "Var2")) |>
-      dplyr::summarise(geometry = sf::st_combine(geometry)) |>
-      sf::st_cast("POLYGON")
+      rectangle_within <- sf::st_contains(red_tile_polygon, rectangle_sf)
 
-    rectangle_within <- sf::st_contains(red_tile_polygon, rectangle_sf)
+      matrix_to_expand <- NULL
+      rectangle_sf <- NULL
+      red_tile_polygon <- NULL
+      rectangle_df <- NULL
+      red_tile_matrix <- NULL
 
-    matrix_to_expand <- NULL
-    rectangle_sf <- NULL
-    red_tile_polygon <- NULL
-    rectangle_df <- NULL
-    red_tile_matrix <- NULL
-
-    if(length(rectangle_within[[1]]) != 0){
-      rectangle_within <- NULL
-      out_df <- tibble::tibble(
-        ind_1 = x$V1,
-        ind_2 = x$V2,
-        within = TRUE
-      )
-      return(out_df)
+      if (length(rectangle_within[[1]]) != 0) {
+        rectangle_within <- NULL
+        out_df <- tibble::tibble(
+          ind_1 = x$V1,
+          ind_2 = x$V2,
+          within = TRUE
+        )
+        return(out_df)
+      }
     }
-  }
   },
   red_tile_matrix = red_tile_matrix,
   red_tile_polygon = red_tiles_polygon
